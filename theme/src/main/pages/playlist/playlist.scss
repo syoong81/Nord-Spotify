@@ -1,5 +1,3 @@
-@use "radio";
-
 // Hide playlist gradient top
 .main-entityHeader-backgroundColor {
     display: none !important;
@@ -55,24 +53,13 @@
 // artist name color change in all playlist
 .main-trackList-rowMainContentSubTitle a[href],
 .main-trackList-rowMainContentSubTitle,
-.main-trackList-rowSectionVariable a[href],
-.main-trackList-rowSectionVariable .ebHsEf {
+.main-trackList-rowSectionVariable a[href] {
     color: var(--spice-custom-subdued) !important;
 }
 
 // playlist tracks artist hover
 .main-trackList-rowMainContentSubTitle.standalone-ellipsis-one-line :hover {
     color: var(--spice-custom-link-hover) !important;
-}
-
-// change appearance of public/private playlist tag on top of playlist
-.main-entityHeader-headerText > .TypeElement-mestoBold-type {
-    border: 2px var(--spice-text) solid;
-    border-radius: 7px;
-    width: fit-content;
-    display: inline;
-    text-align: center;
-    padding: 3px 7px;
 }
 
 // title text area background color for editing playlist details
@@ -113,24 +100,6 @@ div.main-rootlist-wrapper > div:nth-child(2) > div .main-trackList-rowMainConten
     border-radius: 8px !important;
 }
 
-// playlist collaborators popup author names hover color
-.V1By35exkhnkgbEeAQXN > a > span:hover {
-    color: var(--spice-custom-link-hover) !important;
-}
-
-// playlist collaborators popup Collaborator drop down
-.QIWSUTRvc_sCKCXhR1v4 {
-    color: var(--spice-text) !important;
-}
-
-// playlist collaborators popup
-// private/public playlist lock icon
-.TcErZJbTZpN8HIgWMd5n > div,
-// close button 
-.TcErZJbTZpN8HIgWMd5n > button {
-    color: var(--spice-text) !important;
-}
-
 // search bar in playlist page
 .x-filterBox-filterInput {
     background-color: var(--spice-custom-main-soft-secondary);
@@ -143,33 +112,13 @@ div.main-rootlist-wrapper > div:nth-child(2) > div .main-trackList-rowMainConten
 }
 
 // playlist page (collaborated) added by profile pic
-.main-trackList-addedBy .main-avatar-image,
 .main-trackList-trackListRow.main-trackList-trackListRowGrid .main-avatar-image {
     border-radius: 8px !important;
 }
 
 // playlist page header icons (search and sort buttons)
-.x-contributorButton-ContributorButton,
 .main-actionBar-ActionBar.contentSpacing button {
     color: var(--spice-text);
-}
-
-// explicit badge
-.main-tag-container[aria-label="Explicit"]:hover,
-.main-tag-container[aria-label="Explicit"] {
-    border-radius: 3.3px !important;
-    background-color: var(--spice-custom-subdued);
-}
-
-// download button color
-.x-downloadButton-button svg,
-// more button color 
-.main-moreButton-button svg,
-// collaborate button 
-.x-contributorButton-button svg,
-// collaborate button color on hover 
-.x-contributorButton-ContributorButton:hover {
-    color: var(--spice-custom-subdued);
 }
 
 // your library and playlist sort drop down
@@ -241,8 +190,7 @@ div.main-rootlist-wrapper > div:nth-child(2) > div .main-trackList-rowMainConten
     color: var(--spice-custom-subdued) !important;
 }
 // search bar - search icon in left
-.x-filterBox-searchIconContainer,
-.playlist-inlineSearchBox-searchIcon {
+.x-filterBox-searchIconContainer {
     color: var(--spice-custom-subdued) !important;
 }
 
@@ -267,15 +215,6 @@ div.main-rootlist-wrapper > div:nth-child(2) > div .main-trackList-rowMainConten
     color: var(--spice-custom-link-hover) !important;
 }
 
-.artist-popularTrackList-seeMore {
-    color: var(--spice-custom-subdued);
-}
-
-// enhanced star icon inside the button
-.eeRweB svg {
-    display: none;
-}
-
 // collaborated playlist author names
 .main-entityHeader-creatorWrapper a,
 .main-entityHeader-creatorButton {
@@ -287,22 +226,12 @@ div.main-rootlist-wrapper > div:nth-child(2) > div .main-trackList-rowMainConten
     color: var(--spice-custom-link-hover) !important;
 }
 
-// Big Playlists helper
-.main-entityHeader-nonWrapped {
-    max-height: unset !important;
-}
-
 // playlist very few songs extra space below the songs
 .main-actionBarBackground-background {
     height: -webkit-fill-available !important;
     display: unset !important;
     background-color: var(--spice-main) !important;
     background-image: unset !important;
-}
-
-// drop down arrow color in playlist page title bar
-.main-trackList-arrow {
-    fill: var(--spice-custom-subdued);
 }
 
 // current playing song background
@@ -316,10 +245,6 @@ div.main-rootlist-wrapper > div:nth-child(2) > div .main-trackList-trackListRow:
 body:not(:has(#main-banner[style*="display: none;"])) {
     // playlist, enhanced, liked page
     section .playlist-playlist-playlistImageContainer,
-    // shows page
-    .klz_XuZpllvTMzpJF1gw,
-    // episode page
-    .HaSbtEVJnxBsaJ5SRi0M,
     // artist, album page
     section .main-entityHeader-imageContainer {
         display: none;

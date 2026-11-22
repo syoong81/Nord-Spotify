@@ -10,8 +10,7 @@ body {
 
         // remove liked songs card in your library
         &hideLikedSongsCard {
-            .collection-collectionEntityHeroCard-likedSongs,
-            // the hero card is gone; Liked Songs is now an ordinary row in Your Library
+            // Liked Songs is an ordinary row in Your Library
             .main-yourLibraryX-listItem:has(img[src*="liked-songs"]) {
                 display: none;
             }
@@ -19,10 +18,8 @@ body {
 
         // hide similar song recommendation in playlist
         &hideSimilarSongsRecommendation {
-            .playlist-playlist-seeMore,
             .playlist-playlist-playlistInlineCurationSection,
             .playlist-playlist-searchResultListContainer,
-            .playlist-playlist-recommendedTrackList,
             .playlist-playlist-findMoreButton,
             div:has(> [data-testid="recommended-track"]) {
                 display: none !important;
@@ -50,22 +47,9 @@ body {
             [style*="--lyrics-color-active"] {
                 text-align: center;
             }
-            .lyrics-lyrics-container {
-                .lyrics-lyrics-contentContainer {
-                    justify-content: center !important;
-                }
-                .lyrics-lyricsContent-lyric {
-                    display: flex;
-                    justify-content: center !important;
-                }
-                .lyrics-lyrics-contentContainer .lyrics-lyrics-contentWrapper {
-                    margin: unset !important;
-                }
-            }
         }
 
         &minimalistLibX {
-            .main-yourLibraryX-listRowSubtitle,
             .main-yourLibraryX-listItem [data-encore-id="listRowSubtitle"] {
                 display: none;
             }

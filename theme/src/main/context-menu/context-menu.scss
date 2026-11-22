@@ -32,9 +32,7 @@
 
 // disabled context menu
 .main-contextMenu-menuItemButton[aria-disabled="true"],
-.main-contextMenu-menuItemButton[aria-disabled="true"]:hover,
-.main-contextMenu-menuItemButton.main-contextMenu-disabled,
-.main-contextMenu-menuItemButton.main-contextMenu-disabled:hover {
+.main-contextMenu-menuItemButton[aria-disabled="true"]:hover {
     color: rgba(var(--spice-rgb-text), 0.2) !important;
     cursor: unset !important;
 }

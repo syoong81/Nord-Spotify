@@ -57,11 +57,6 @@
 
 //////////////////////////////////////// Left Player ////////////////////////////////////////
 
-.main-trackInfo-name .TypeElement-mesto-textSubdued-type,
-.main-trackInfo-name .TypeElement-mesto-type {
-    color: var(--spice-text);
-}
-
 // artist name in player
 .main-trackInfo-artists,
 .main-trackInfo-artists > span > a {
@@ -83,7 +78,6 @@
 // player active button like shuffle, repeat, queue, lyrics
 // shuffle has no aria state, only Spotify's accent colour class
 .main-nowPlayingBar-center button.encore-internal-color-text-bright-accent,
-.main-nowPlayingBar-nowPlayingBar button.control-button--active,
 .main-nowPlayingBar-nowPlayingBar button[aria-checked="mixed"],
 .main-nowPlayingBar-nowPlayingBar button[data-active="true"],
 .main-nowPlayingBar-nowPlayingBar button[aria-expanded="true"],
@@ -102,11 +96,8 @@
 .main-nowPlayingBar-nowPlayingBar button[aria-checked="true"]::before,
 .main-nowPlayingBar-nowPlayingBar button[aria-checked="mixed"]::before,
 .main-nowPlayingBar-nowPlayingBar button[data-active="true"]::after,
-.main-shuffleButton-button.main-shuffleButton-active:after,
-.main-repeatButton-button.main-repeatButton-active:after,
-// queue 
-.main-genericButton-button.main-genericButton-buttonActive:after,
-.control-button--active-dot:after {
+// queue
+.main-genericButton-button.main-genericButton-buttonActive:after {
     display: none;
 }
 
@@ -126,41 +117,9 @@
     box-shadow: none !important;
 }
 
-// hide small cover art when expanded
-.main-nowPlayingWidget-coverExpanded .main-coverSlotCollapsed-container.main-coverSlotCollapsed-navAltContainer {
-    visibility: hidden;
-}
-
-// cover art expand button
-.main-coverSlotCollapsed-expandButton:hover,
-.main-coverSlotCollapsed-expandButton {
-    border-radius: 5px;
-    background-color: rgba(var(--spice-rgb-shadow), 0.3);
-    color: var(--spice-text);
-    height: 22px;
-    width: 22px;
-}
-
-// cover art collapse button
-.main-coverSlotExpandedCollapseButton-collapseButton:hover,
-.main-coverSlotExpandedCollapseButton-collapseButton {
-    border-radius: 10px;
-    background-color: rgba(var(--spice-rgb-shadow), 0.3);
-    color: var(--spice-text);
-    height: 28px;
-    width: 28px;
-}
-
 //////////////////////////////////////// Popup ////////////////////////////////////////
 
-// connect to a device popup
-.main-connectPicker-button > div[data-tippy-root] {
-    transform: translate3d(-157px, -73px, 0px) !important;
-}
-// hides info about other devices on player
-// triangle
-.main-connectPicker-indicator.main-connectPicker-connected,
-// long bar 
+// hides the bar about other devices on player
 .main-connectBar-connectBar {
     display: none !important;
 }

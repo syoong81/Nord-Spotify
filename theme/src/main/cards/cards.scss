@@ -75,22 +75,3 @@
 [data-encore-id="cardSubtitle"] a:hover {
     color: var(--spice-custom-link-hover) !important;
 }
-
-//////////////////////////////////////// Search Page ////////////////////////////////////////
-
-// search page card X button
-.x-searchHistoryEntries-searchHistoryEntry .x-searchHistoryEntries-clearSingleSearchHistoryButton {
-    border-radius: 10px;
-}
-
-//////////////////////////////////////// Your Library ////////////////////////////////////////
-
-// episodes card in your library icon color
-.main-yourEpisodes-yourEpisodesCard .main-entityHeader-imagePlaceholder svg {
-    color: var(--spice-button-active);
-}
-
-// your library your episodes border radius
-.main-card-imageContainer .main-yourEpisodes-coverContainer {
-    border-radius: 0;
-}

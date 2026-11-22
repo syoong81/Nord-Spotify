@@ -1,8 +1,4 @@
-// enhance button, settings page buttons, find friends button
-// .fmWLzA,
-// enhanced button, settings page connect to facebook
-// .lbewzN,
-// settings page language change restart button
+// settings page buttons, find friends button, language change restart button
 button[class*="Button-sm-buttonSecondary-"],
 .x-settings-restartAppButton {
     border: none;
@@ -12,16 +8,7 @@ button[class*="Button-sm-buttonSecondary-"],
     padding: 10px;
 }
 
-// settings page connect to facebook button icon
-.Wrapper-sm-16-leading {
-    display: none;
-}
-
-// equalizer
-.x-settings-equalizerContainer {
-    background-color: rgba(var(--spice-rgb-custom-main-soft-secondary), 0.5);
-    border-radius: 10px;
-}
+// drop downs
 .main-dropDown-dropDown::-webkit-scrollbar {
     display: none;
 }
@@ -33,16 +20,6 @@ button[class*="Button-sm-buttonSecondary-"],
 // equalizer reset button
 .x-settings-equalizerResetButton > button {
     background-color: var(--spice-custom-main-secondary);
-}
-
-// settings input
-.x-settings-input::placeholder {
-    color: rgba(var(--spice-rgb-custom-subdued), 0.7);
-}
-
-// equalizer sliders color
-.x-settings-equalizerCanvasArea {
-    filter: sepia() saturate(90%) hue-rotate(170deg);
 }
 
 // settings page toggles bg

@@ -2,8 +2,6 @@ body {
     &.nord- {
         // hide playlist, artist page's extra details
         &hidePageDetails {
-            .main-entityHeader-subtitle.main-entityHeader-small.main-entityHeader-uppercase.main-entityHeader-bold,
-            .main-entityHeader-subtitle.main-entityHeader-gray,
             .main-entityHeader-metaData,
             .main-entityHeader-pretitle,
             .main-entityHeader-headerText > div {
@@ -24,19 +22,10 @@ body {
                 padding: 0 8px 0 0 !important;
                 padding-top: 8px !important;
             }
-            .nav-ylx .Root__top-container {
-                padding: 0 8px 0 0 !important;
-                padding-top: 32px !important;
-            }
-            .nav-ylx .Root__top-container:has(.Root__right-sidebar[style*="opacity: 1;"]) {
-                padding-right: 0 !important;
-            }
         }
 
         &bigBannerLibX {
-            // Big Playlist
-            .main-entityHeader-nonWrapped,
-            // Big artist 
+            // Big artist
             .main-entityHeader-background {
                 height: calc(100vh - 128px) !important;
             }
@@ -47,9 +36,7 @@ body {
         }
 
         &bigBannerLibXImmersiveView {
-            // Big Playlist
-            .main-entityHeader-nonWrapped,
-            // Big artist 
+            // Big artist
             .main-entityHeader-background {
                 height: calc(100vh - 48.2px) !important;
             }
