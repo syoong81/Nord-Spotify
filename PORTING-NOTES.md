@@ -1,6 +1,6 @@
 # Porting notes: Nord on Spotify 1.3.x
 
-State as of 2026-11-18, tested on Spotify 1.3.9.2055 with Spicetify 2.46.7 (Windows, free account).
+State as of 2026-11-22, tested on Spotify 1.3.9.2055 with Spicetify 2.46.7 (Windows, free account).
 
 ## Working (verified in the live client)
 
@@ -14,7 +14,9 @@ State as of 2026-11-18, tested on Spotify 1.3.9.2055 with Spicetify 2.46.7 (Wind
 - Shortcuts: Quick Search (Ctrl+Space) and Search (Ctrl+/), on and off. Right-click cog to reload.
 - Backup to clipboard or file, restore from clipboard or file, Reset Settings.
 - What's New page, `Change Page's Banner On Song Change` (real playback).
-- Add-ons: Lyrics Plus, New Releases, Marketplace, Beautiful Lyrics, Sort by Play Count, Sleep Timer.
+- Add-ons: Lyrics Plus, New Releases, Marketplace, Beautiful Lyrics, Sleep Timer, and Sort by Play Count's settings
+  popup and profile menu item. Rechecked 2026-11-22 after the cleanup: every add-on script loads and the three custom
+  app pages render.
 
 ## Removed because Spotify no longer supports them
 
@@ -24,27 +26,28 @@ State as of 2026-11-18, tested on Spotify 1.3.9.2055 with Spicetify 2.46.7 (Wind
 
 ## Still to do
 
-1. **Unmaintained add-on styles** (`theme/src/third-parties/extensions/`). Tested 2026-11-18:
-   - Sort by Play Count (archived): works; its settings popup and profile menu item pick up Nord's styling.
-   - Spotify Genres (archived): broken on Spotify 1.3.9 whatever the theme. It reads `Player.data.track`, which is now
-     `data.item`, so it throws on every song change and never shows genres. Its Nord styles are dead.
-   - Sleep Timer (p0rtL6, archived): its profile submenu works and looks like Spotify's menus. Nord's
-     `_sleep-timer.scss` targets `#sleep-timer-menu`, which this extension never creates, so those styles were written
-     for a different sleep timer and are dead.
-   - Playlist Filter, Queue Time: original repos gone; not tested.
-   Candidates for removal: the Spotify Genres, Sleep Timer, Playlist Filter and Queue Time styles.
-2. **Remaining dead selectors.** Latest audit (`node dev/tools/audit.mjs` then `node dev/tools/analyze.cjs`,
-   both local and git-ignored): 178 of 652 selectors match. Visual sweep of home, playlist, album, artist, discography,
-   search, genre, podcast, lyrics, Quick Search, context menu and the friends panel found nothing else broken. Most of
-   the remaining dead selectors are for UI Spotify removed (old sidebar rootlist, cover-art expand buttons, settings
-   page equaliser), for add-ons that aren't installed (Marketplace, Lyrics Plus, etc.), or for snippet/popup states
-   the audit can't open (Keyboard Shortcuts modal, confirm dialogs). They are harmless. Now that the add-ons are
-   checked, the ones for removed UI and for the dead add-ons in item 1 can be deleted; keep the Lyrics Plus,
-   New Releases, Marketplace and Sort by Play Count rules.
+1. **Beautiful Lyrics detection.** Nord looks for `script[src*="beautiful-lyrics.js"]` within about a second of
+   startup, but Beautiful Lyrics now ships as `beautiful-lyrics.mjs` and Marketplace injects it about 1.2 s in, so Nord
+   never turns on its Beautiful Lyrics mode (`nord-beautifulLyrics`). A fix was tried and reverted: with the mode on,
+   Nord hides its banner on `/lyrics`, but Beautiful Lyrics did not take over that page here (Spotify's own lyrics
+   showed), so the page just lost its banner. Decide whether to fix detection once it's clear where Beautiful Lyrics
+   draws its page on 1.3.9.
+2. **Add-on bugs (not Nord's, both extensions archived):**
+   - Sort by Play Count: its right-click menu entries never appear. `shouldAddContextMenu` reads
+     `Spicetify.URI.Type.PLAYLIST`, which is undefined on Spicetify 2.46, and throws.
+   - Spotify Genres: reads `Player.data.track` (now `data.item`), so it throws on every song change and never shows
+     genres. Nord's styles for it are removed.
 3. **Untested:** macOS and Linux, Premium accounts.
 
 ## Done since the first pass
 
+- Cleanup (2026-11-22): removed every selector whose class or id appears nowhere in Spotify 1.3.9, the installed
+  add-ons or Nord's code (`node dev/tools/deadtokens.cjs`), after a live audit confirmed none of them matched anything
+  (`audit.mjs` with the old build installed, then `removedlive.mjs`). user.css went from 62.6 KB to 37 KB. Also gone:
+  the styles for Spotify Genres, Sleep Timer, Playlist Filter and Queue Time, the settings menu's Discord link, an
+  unused CheckBox component and popup handler, and unused images. The six dead selectors left are Marketplace and
+  Sort by Play Count rules that may still match versions of those add-ons. ESLint's quotes rule now allows single
+  quotes that avoid escapes, so it agrees with Prettier.
 - Add-ons (2026-11-18): Lyrics Plus, New Releases (both bundled with Spicetify) and Marketplace tested in the live
   client; all pick up Nord's styling with nothing broken. Settings menu font tutorial link points at the README's
   Custom Fonts section. Beautiful Lyrics (installed from Marketplace) draws its own lyrics page over Nord
@@ -95,5 +98,11 @@ State as of 2026-11-18, tested on Spotify 1.3.9.2055 with Spicetify 2.46.7 (Wind
   still read `.track` (e.g. Spotify Genres) break.
 - Spicetify profile-menu submenus open on hover, not click. Scripted tests need pointer events, and a menu left open
   is closed by a real click elsewhere (`dev/tools/realclick.ps1`), not a synthetic Escape.
+- `spicetify config <key>` with more than one key treats them as key/value pairs and changes the config
+  (`spicetify config extensions custom_apps` added `custom_apps` as an extension). Read `config-xpui.ini` instead.
+- The first button on the right of the player bar is Shuffle+ (when installed); clicking it shuffles the context and
+  starts playback, so test scripts must not click player-bar buttons by position.
+- A substring check on a class name can miss classes built at runtime (react-dropdown's `Dropdown-placeholder` is
+  `baseClassName + "-placeholder"`), so pair the token check with a live audit before deleting.
 - Marketplace keeps its installed list in `Spicetify.LocalStorage`, not `localStorage`; to see what's loaded, check
   `document.scripts`.
