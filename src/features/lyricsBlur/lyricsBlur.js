@@ -4,7 +4,7 @@ import Utils from "../../utils/utils"
 // The lines only carry generated class names, so the class marking the active line is learned from the live page:
 // the theme makes passed and upcoming lines translucent, which leaves the active line as the only opaque one.
 const LyricsBlur = (() => {
-    const root = "[style*=\"--lyrics-color-active\"]"
+    const root = '[style*="--lyrics-color-active"]'
     let timer = null
 
     function findActiveClass() {

@@ -20,7 +20,7 @@
         "Spicetify": "readonly"
     },
     "rules": {
-        "quotes": ["warn", "double"],
+        "quotes": ["warn", "double", { "avoidEscape": true }],
         "no-console": ["warn", { "allow": ["error", "warn"] }],
         "no-unused-vars": "warn",
         "no-alert": "error",
