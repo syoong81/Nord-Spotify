@@ -26,21 +26,25 @@ State as of 2026-11-22, tested on Spotify 1.3.9.2055 with Spicetify 2.46.7 (Wind
 
 ## Still to do
 
-1. **Beautiful Lyrics detection.** Nord looks for `script[src*="beautiful-lyrics.js"]` within about a second of
-   startup, but Beautiful Lyrics now ships as `beautiful-lyrics.mjs` and Marketplace injects it about 1.2 s in, so Nord
-   never turns on its Beautiful Lyrics mode (`nord-beautifulLyrics`). A fix was tried and reverted: with the mode on,
-   Nord hides its banner on `/lyrics`, but Beautiful Lyrics did not take over that page here (Spotify's own lyrics
-   showed), so the page just lost its banner. Decide whether to fix detection once it's clear where Beautiful Lyrics
-   draws its page on 1.3.9.
-2. **Add-on bugs (not Nord's, both extensions archived):**
-   - Sort by Play Count: its right-click menu entries never appear. `shouldAddContextMenu` reads
+1. **Add-on bugs (not Nord's):**
+   - Beautiful Lyrics: currently does nothing. Its Marketplace script is only a loader that fetches the extension
+     from `extensions.socalifornian.live`, and that domain no longer exists (NXDOMAIN on public DNS, 2026-11-22). The
+     repo's last commit was 2025-11-05. Nord now switches its Beautiful Lyrics mode on only when the extension really
+     loads, so nothing changes until it comes back.
+   - Sort by Play Count (archived): its right-click menu entries never appear. `shouldAddContextMenu` reads
      `Spicetify.URI.Type.PLAYLIST`, which is undefined on Spicetify 2.46, and throws.
-   - Spotify Genres: reads `Player.data.track` (now `data.item`), so it throws on every song change and never shows
+   - Spotify Genres (archived): reads `Player.data.track` (now `data.item`), so it throws on every song change and never shows
      genres. Nord's styles for it are removed.
-3. **Untested:** macOS and Linux, Premium accounts.
+2. **Untested:** macOS and Linux, Premium accounts, Beautiful Lyrics actually running.
 
 ## Done since the first pass
 
+- Beautiful Lyrics detection (2026-11-22): Nord looked for `beautiful-lyrics.js` within about a second of startup,
+  but the script is now `beautiful-lyrics.mjs`, Marketplace injects it about 1.2 s in, and it is only a loader. Nord
+  now waits up to five minutes for the stylesheet the loader adds once the real extension loads
+  (`link[href*="beautiful-lyrics"]`), then turns on `nord-beautifulLyrics` and rechecks the banner straight away.
+  Tested in the live client: with Beautiful Lyrics' server gone, the mode stays off and `/lyrics` keeps its banner;
+  with the stylesheet simulated, the mode turns on, the banner hides on `/lyrics` at once and comes back elsewhere.
 - Cleanup (2026-11-22): removed every selector whose class or id appears nowhere in Spotify 1.3.9, the installed
   add-ons or Nord's code (`node dev/tools/deadtokens.cjs`), after a live audit confirmed none of them matched anything
   (`audit.mjs` with the old build installed, then `removedlive.mjs`). user.css went from 62.6 KB to 37 KB. Also gone:

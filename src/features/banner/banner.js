@@ -27,6 +27,9 @@ const Banner = (() => {
 
         await injectBanner()
 
+        // Beautiful Lyrics can finish loading after the first page is drawn; recheck the banner when it does
+        window.addEventListener("nord:beautifulLyrics", () => hideOrShowBanner())
+
         player.addEventListener("contextmenu", () => {
             if (!canBannerInteractWithPlayerBar()) return
 

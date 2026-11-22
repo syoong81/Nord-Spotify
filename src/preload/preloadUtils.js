@@ -1,43 +1,21 @@
 const PreloadUtils = (() => {
-    async function waitForElement(selector, timeout = null, location = document.body) {
-        return new Promise((resolve) => {
-            if (document.querySelector(selector)) {
-                return resolve(document.querySelector(selector))
-            }
+    // calls onFound once an element matching selector exists, or gives up after `timeout` ms
+    function onElement(selector, onFound, timeout) {
+        if (document.querySelector(selector)) return onFound()
 
-            const observer = new MutationObserver(async () => {
-                if (document.querySelector(selector)) {
-                    resolve(document.querySelector(selector))
-                    observer.disconnect()
-                } else {
-                    if (timeout) {
-                        async function timeOver() {
-                            return new Promise((resolve) => {
-                                setTimeout(() => {
-                                    observer.disconnect()
-                                    resolve(false)
-                                }, timeout)
-                            })
-                        }
-                        resolve(await timeOver())
-                    }
-                }
-            })
-
-            observer.observe(location, {
-                childList: true,
-                subtree: true,
-            })
+        // only look at the nodes just added, so the many DOM changes Spotify makes stay cheap
+        const observer = new MutationObserver((mutations) => {
+            const found = mutations.some((m) => [...m.addedNodes].some((n) => n.nodeType === 1 && (n.matches(selector) || n.querySelector(selector))))
+            if (!found) return
+            observer.disconnect()
+            onFound()
         })
-    }
-
-    async function checkIfAnExtensionIsInstalled(name) {
-        const scriptElement = await waitForElement(`script[src*="${name}.js"]`, 1000)
-        return scriptElement ? true : false
+        observer.observe(document.documentElement, { childList: true, subtree: true })
+        setTimeout(() => observer.disconnect(), timeout)
     }
 
     return {
-        checkIfAnExtensionIsInstalled: checkIfAnExtensionIsInstalled,
+        onElement: onElement,
     }
 })()
 
