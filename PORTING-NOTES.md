@@ -1,6 +1,7 @@
 # Porting notes: Nord on Spotify 1.3.x
 
-State as of 2026-11-22, tested on Spotify 1.3.9.2055 with Spicetify 2.46.7 (Windows, free account).
+State as of 2026-12-03, tested on Spotify 1.3.12.2781 (and 1.3.9.2055 before it) with Spicetify 2.46.7 (Windows, free
+account).
 
 ## Working (verified in the live client)
 
@@ -27,6 +28,11 @@ State as of 2026-11-22, tested on Spotify 1.3.9.2055 with Spicetify 2.46.7 (Wind
 ## Still to do
 
 1. **Add-on bugs (not Nord's):**
+   - Sort by Play Count (archived): on Spotify 1.3.12 **any right-click crashes the main view** ("Something went
+     wrong" on every page until a reload). The extension copies `Spicetify.URI.Type` as soon as `Platform` and
+     `React` exist (about 250 ms in), but 1.3.12 only sets `URI.Type` at about 790 ms, so its context-menu check
+     throws inside Spicetify's menu code. Fix in the extension: wait for `Spicetify.URI?.Type` before reading it, or
+     uninstall it.
    - Beautiful Lyrics: currently does nothing. Its Marketplace script is only a loader that fetches the extension
      from `extensions.socalifornian.live`, and that domain no longer exists (NXDOMAIN on public DNS, 2026-11-22). The
      repo's last commit was 2025-11-05. Nord now switches its Beautiful Lyrics mode on only when the extension really
@@ -39,6 +45,17 @@ State as of 2026-11-22, tested on Spotify 1.3.9.2055 with Spicetify 2.46.7 (Wind
 
 ## Done since the first pass
 
+- Spotify 1.3.12.2781 (2026-12-03): Spotify's update removed Spicetify; `spicetify backup apply` put it back. Nord,
+  all add-ons and the three custom apps load; settings toggles, snippets, Dynamic colours and page styling check out.
+  A selector audit found no rule lost to the update (the misses were state-dependent: shuffle/repeat off, no friend
+  activity rows).
+- Startup and song-change robustness (2026-12-03), each reproduced first in the live client:
+  - With no track loaded (fresh install, cleared player) Nord never started: no Settings button, no banner. It now
+    waits up to 3 s for Spotify to restore a track, then carries on and picks the track up on the first song change.
+  - An ad (no album) on song change threw in `uriToUID`, skipping the banner and Dynamic colours for that item. The
+    banner now keeps its current image. Podcast episodes were fine (their `album_uri` is the show).
+  - In Nord Dynamic, a failed colour lookup reset the whole scheme to Spotify's black (`#121212`) and threw. The
+    current colours are now kept until the next successful lookup.
 - Beautiful Lyrics detection (2026-11-22): Nord looked for `beautiful-lyrics.js` within about a second of startup,
   but the script is now `beautiful-lyrics.mjs`, Marketplace injects it about 1.2 s in, and it is only a loader. Nord
   now waits up to five minutes for the stylesheet the loader adds once the real extension loads
@@ -108,5 +125,10 @@ State as of 2026-11-22, tested on Spotify 1.3.9.2055 with Spicetify 2.46.7 (Wind
   starts playback, so test scripts must not click player-bar buttons by position.
 - A substring check on a class name can miss classes built at runtime (react-dropdown's `Dropdown-placeholder` is
   `baseClassName + "-placeholder"`), so pair the token check with a live audit before deleting.
+- Spotify updates replace `xpui.spa` and remove Spicetify. Run `spicetify backup apply` afterwards.
+- `Spicetify.GraphQL.Request` is a getter; to stub it in a test, use `Object.defineProperty`, not assignment.
+- To simulate an empty player, `Page.addScriptToEvaluateOnNewDocument` a hook that keeps redefining
+  `Spicetify.Player.data` with a getter (Spicetify reassigns the property during startup).
+- Spotify 1.3.12 dropped `data-testid="tracklist-row"`; track rows are `[role=grid] [role=row]`.
 - Marketplace keeps its installed list in `Spicetify.LocalStorage`, not `localStorage`; to see what's loaded, check
   `document.scripts`.

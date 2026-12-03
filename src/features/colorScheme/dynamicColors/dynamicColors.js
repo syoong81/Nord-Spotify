@@ -11,6 +11,8 @@ const DynamicColors = (() => {
     async function inject(force = false) {
         if (Shared.SpicetifyConfig.color_scheme === "Dynamic" && State.app.image && (force || State.app.shouldChangeProp)) {
             let colorPalette = await createDynamicColors()
+            // the colour lookup failed: keep the current colours rather than wiping the scheme
+            if (!colorPalette) return
             State.app.dynamicColorPalette = colorPalette
             updateDynamicColors(colorPalette)
         }
@@ -43,6 +45,7 @@ const DynamicColors = (() => {
             switch (colorMode) {
                 case "atmos":
                     mainColors = await fetchDynamicColor(formatedImage)
+                    if (!mainColors) return
                     colorPalette = singleColorToPalette(mainColors.dark)
                     break
                 case "average":
@@ -59,12 +62,14 @@ const DynamicColors = (() => {
                     })
                     if (!colorPalette) {
                         mainColors = await fetchDynamicColor(formatedImage)
+                        if (!mainColors) return
                         colorPalette = singleColorToPalette(mainColors.dark)
                     }
                     break
                 case "DARK_VIBRANT":
                 case "LIGHT_VIBRANT":
                     mainColors = await fetchVibrantColors(formatedImage)
+                    if (!mainColors) return
                     colorPalette = singleColorToPalette(mainColors[LocalStorage.config.dynamicColorMode])
                     break
             }
@@ -149,6 +154,7 @@ const DynamicColors = (() => {
         if (vibrantColors?.DARK_VIBRANT && vibrantColors?.LIGHT_VIBRANT) return vibrantColors
 
         const extractedColors = await fetchDynamicColor(dynamicImageUri)
+        if (!extractedColors) return null
         return { DARK_VIBRANT: extractedColors.dark, LIGHT_VIBRANT: extractedColors.light }
     }
 

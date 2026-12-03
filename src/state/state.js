@@ -22,18 +22,21 @@ const State = (() => {
     }
 
     async function init() {
-        while (!(Utils.player.getTrack() && Spicetify.Platform.History.location)) {
-            await new Promise((resolve) => setTimeout(resolve, 10))
-        }
+        const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+        while (!Spicetify.Platform.History.location) await sleep(10)
+
+        // Spotify restores the last track shortly after startup. With nothing to restore (a fresh install, or the
+        // player was cleared), carry on without one; the first songchange event fills it in.
+        for (let waited = 0; waited < 3000 && !Utils.player.getTrack(); waited += 10) await sleep(10)
 
         AppState.path = Spicetify.Platform.History.location.pathname
         const track = Utils.player.getTrack()
 
-        AppState.uri = track.uri
+        AppState.uri = track?.uri
         AppState.uid = Utils.path.uriToUID(AppState.uri)
         AppState.pageType = stateUtils.pathToType()
         AppState.islocal = Utils.player.isLocalTrack(track)
-        AppState.image = track.metadata.image_xlarge_url
+        AppState.image = track?.metadata?.image_xlarge_url
         AppState.filterCSS = LocalStorage.config.bannerBlurValue == 0 ? "unset" : `blur(${LocalStorage.config.bannerBlurValue}px)`
 
         stateUtils.updateDomClasses()

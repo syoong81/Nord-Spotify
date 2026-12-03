@@ -12,7 +12,7 @@ const Utils = (() => {
     }
 
     function uriToUID(uri) {
-        return uri.split(":")[2]
+        return uri?.split(":")[2]
     }
 
     async function waitForElement(selector, timeout = null, location = document.body) {

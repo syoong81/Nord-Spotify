@@ -51,6 +51,8 @@ function saveBannerPos() {
 }
 
 export function updateBannerPosInConfig() {
+    if (!State.app.uri) return // nothing has played yet
+
     const smallUri = Utils.utils.makeSmallUri(State.app.uri)
 
     if (State.app.currentPos == 50) {
@@ -108,13 +110,17 @@ async function updateState(rawData) {
     handleSpotifyDefaultBanner()
 
     if (State.app.changeStateSrc === "songchange" || !State.app.isBannerPage || LocalStorage.config.songBannersOnly) {
-        if (State.app.islocal) {
-            State.app.uri = Utils.player.getTrack(rawData.data).uri
-        } else {
-            State.app.uri = Utils.player.getTrack(rawData.data).metadata.album_uri
+        const track = Utils.player.getTrack(rawData.data)
+        const uri = State.app.islocal ? track?.uri : track?.metadata?.album_uri
+
+        // nothing has played yet, or an ad (it has no album): keep the current banner
+        if (!uri) {
+            State.app.shouldChangeProp = false
+            return
         }
 
-        State.app.uid = Utils.path.uriToUID(State.app.uri) // this wrapped inside a try catch block. idk why
+        State.app.uri = uri
+        State.app.uid = Utils.path.uriToUID(State.app.uri)
 
         if (State.app.previousUri == State.app.uri) {
             State.app.shouldChangeProp = false
@@ -123,7 +129,7 @@ async function updateState(rawData) {
         State.app.previousUri = State.app.uri
         State.app.shouldChangeProp = true
 
-        State.app.image = Utils.player.getTrack(rawData.data).metadata.image_xlarge_url
+        State.app.image = track.metadata.image_xlarge_url
     } else if (State.app.isBannerPage) {
         State.app.uri = Utils.path.pathToURI(State.app.path)
         State.app.uid = Utils.path.pathToUID(State.app.path)
@@ -171,7 +177,7 @@ async function fetchPageImage() {
 async function fetchBannerImage(rawData = Spicetify.Player) {
     try {
         if (!State.app.isBannerPage) {
-            return Utils.player.getTrack(rawData.data).metadata.image_xlarge_url
+            return Utils.player.getTrack(rawData.data)?.metadata?.image_xlarge_url
         }
 
         if (State.app.pageType == "playlists") {
