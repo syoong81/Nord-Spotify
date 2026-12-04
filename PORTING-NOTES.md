@@ -15,9 +15,9 @@ account).
 - Shortcuts: Quick Search (Ctrl+Space) and Search (Ctrl+/), on and off. Right-click cog to reload.
 - Backup to clipboard or file, restore from clipboard or file, Reset Settings.
 - What's New page, `Change Page's Banner On Song Change` (real playback).
-- Add-ons: Lyrics Plus, New Releases, Marketplace, Beautiful Lyrics, Sleep Timer, and Sort by Play Count's settings
-  popup and profile menu item. Rechecked 2026-11-22 after the cleanup: every add-on script loads and the three custom
-  app pages render.
+- Add-ons: Lyrics Plus, New Releases, Marketplace, and the Marketplace installs Adblock, Shuffle+ and Beautiful
+  Lyrics. Rechecked 2026-12-04 on 1.3.12 after removing the hand-installed add-ons (see below): only these load,
+  with no add-on errors at startup.
 
 ## Removed because Spotify no longer supports them
 
@@ -25,23 +25,32 @@ account).
 - Auto Expand Library X (the Home/Search box it hid moved to the top bar).
 - Redo shortcut (sp://desktop/v1/redo is gone).
 
+## Hand-installed add-ons removed (2026-12-04)
+
+The three add-ons installed by hand rather than through Marketplace were taken out of Spicetify's `extensions` list
+(`spicetify config extensions <file>-`, then `spicetify apply`). Their files are still in
+`%APPDATA%/spicetify/Extensions`, so any of them can be switched back on with `spicetify config extensions <file>`.
+
+- Sort By Play Count (Tetrax-10, archived): two problems on Spotify 1.3.12.
+  - Any right-click crashed the main view ("Something went wrong" until a reload), and its own "Sort by" menu entries
+    never appeared. It copies `Spicetify.URI.Type` as soon as `Platform` and `React` exist (about 250 ms in), but
+    1.3.12 only sets `URI.Type` at about 790 ms, so its context-menu check threw inside Spicetify's menu code. A local
+    patch (wait for `Spicetify.URI?.Type` in the startup loop, line 11) fixed this; the unpatched file is kept as
+    `sortByPlayCount.js.orig`.
+  - Sorting itself still fails with "resolver not found". It fetches play counts through internal endpoints Spotify
+    no longer serves (`sp://core-playlist/v1/...`, `wg://album/v1/album-app/...`, `wg://artist/v1/...`), so it would
+    need rewriting against current APIs.
+- Spotify Genres (Tetrax-10, archived): reads `Player.data.track` (now `data.item`), so it threw at startup and on
+  every song change and never showed genres. Nord's styles for it were already removed.
+- SleepTimer (p0rtL): no known problem; it loaded and worked. Removed with the others.
+
 ## Still to do
 
 1. **Add-on bugs (not Nord's):**
-   - Sort by Play Count (archived): **patched locally 2026-12-03.** The extension copies `Spicetify.URI.Type` as
-     soon as `Platform` and `React` exist (about 250 ms in), but 1.3.12 only sets `URI.Type` at about 790 ms. Its
-     context-menu check then threw inside Spicetify's menu code, so on 1.3.12 any right-click crashed the main view
-     ("Something went wrong" until a reload), and its own "Sort by" menu entries never appeared. The local copy in
-     `%APPDATA%/spicetify/Extensions/sortByPlayCount.js` now also waits for `Spicetify.URI?.Type` in its startup
-     loop (line 11); the untouched file is kept beside it as `sortByPlayCount.js.orig`. Retested: track and playlist
-     right-clicks open their menus without errors, and the playlist menu shows "Sort by". Reinstalling the extension
-     would undo the patch.
    - Beautiful Lyrics: currently does nothing. Its Marketplace script is only a loader that fetches the extension
      from `extensions.socalifornian.live`, and that domain no longer exists (NXDOMAIN on public DNS, 2026-11-22). The
      repo's last commit was 2025-11-05. Nord now switches its Beautiful Lyrics mode on only when the extension really
      loads, so nothing changes until it comes back.
-   - Spotify Genres (archived): reads `Player.data.track` (now `data.item`), so it throws on every song change and never shows
-     genres. Nord's styles for it are removed.
 2. **Untested:** macOS and Linux, Premium accounts, Beautiful Lyrics actually running.
 
 ## Done since the first pass
