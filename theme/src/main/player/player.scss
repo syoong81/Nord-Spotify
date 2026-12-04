@@ -1,48 +1,61 @@
 //////////////////////////////////////// Center Player ////////////////////////////////////////
 
 // player center buttons allign center
-.player-controls__buttons--new-icons {
+.player-controls__buttons {
     margin-top: 8px;
 }
 
 // change appearance of play button in player
-.main-playPauseButton-button {
+[data-testid="control-button-playpause"] {
     color: inherit;
     background-color: transparent;
 }
-.main-playPauseButton-button svg {
+// the round background now sits on an inner span
+[data-testid="control-button-playpause"] > span {
+    color: inherit;
+    background-color: transparent !important;
+}
+[data-testid="control-button-playpause"] svg {
     height: 19px;
     width: 19px;
     transform: scale(1.5);
 }
 
 // if no player, pause button disabled background color made transparent
-.main-playPauseButton-button[disabled] {
+[data-testid="control-button-playpause"][disabled] {
     background-color: var(--spice-main);
 }
 
 //////////////////////////////////////// Progress Bar ////////////////////////////////////////
 
+// size and colours go through Spotify's own variables, so every layer of the bar
+// (and extensions that read them) agree on the dimensions
+.progress-bar {
+    --progress-bar-height: 6px;
+    --progress-bar-radius: 50px;
+    // filled part, also while hovered
+    --fg-color: var(--spice-custom-selected-button) !important;
+    --is-active-fg-color: var(--spice-custom-selected-button) !important;
+    // remaining part
+    --bg-color: var(--spice-custom-main-secondary) !important;
+}
+
 // progress bar (how much filled)
 .x-progressBar-fillColor {
-    border-radius: 50px;
-    height: 6px;
-    background-color: var(--spice-custom-selected-button) !important;
     transition: transform, 0s, ease, 0.25s;
+}
+
+// keep the drag handle lighter than the filled part so it stays visible
+.progress-bar__slider {
+    background-color: var(--spice-text);
 }
 
 // progress bar (how much remaining)
 .x-progressBar-sliderArea {
-    height: 6px;
-    background-color: var(--spice-custom-main-secondary) !important;
+    background-color: var(--bg-color);
 }
 
 //////////////////////////////////////// Left Player ////////////////////////////////////////
-
-.main-trackInfo-name .TypeElement-mesto-textSubdued-type,
-.main-trackInfo-name .TypeElement-mesto-type {
-    color: var(--spice-text);
-}
 
 // artist name in player
 .main-trackInfo-artists,
@@ -63,7 +76,8 @@
 }
 
 // player active button like shuffle, repeat, queue, lyrics
-.main-nowPlayingBar-nowPlayingBar button.control-button--active,
+// shuffle has no aria state, only Spotify's accent colour class
+.main-nowPlayingBar-center button.encore-internal-color-text-bright-accent,
 .main-nowPlayingBar-nowPlayingBar button[aria-checked="mixed"],
 .main-nowPlayingBar-nowPlayingBar button[data-active="true"],
 .main-nowPlayingBar-nowPlayingBar button[aria-expanded="true"],
@@ -77,11 +91,13 @@
 }
 
 // hide dots under active button
-.main-shuffleButton-button.main-shuffleButton-active:after,
-.main-repeatButton-button.main-repeatButton-active:after,
-// queue 
-.main-genericButton-button.main-genericButton-buttonActive:after,
-.control-button--active-dot:after {
+.main-nowPlayingBar-center button.encore-internal-color-text-bright-accent::before,
+.main-nowPlayingBar-center button.encore-internal-color-text-bright-accent::after,
+.main-nowPlayingBar-nowPlayingBar button[aria-checked="true"]::before,
+.main-nowPlayingBar-nowPlayingBar button[aria-checked="mixed"]::before,
+.main-nowPlayingBar-nowPlayingBar button[data-active="true"]::after,
+// queue
+.main-genericButton-button.main-genericButton-buttonActive:after {
     display: none;
 }
 
@@ -101,41 +117,9 @@
     box-shadow: none !important;
 }
 
-// hide small cover art when expanded
-.main-nowPlayingWidget-coverExpanded .main-coverSlotCollapsed-container.main-coverSlotCollapsed-navAltContainer {
-    visibility: hidden;
-}
-
-// cover art expand button
-.main-coverSlotCollapsed-expandButton:hover,
-.main-coverSlotCollapsed-expandButton {
-    border-radius: 5px;
-    background-color: rgba(var(--spice-rgb-shadow), 0.3);
-    color: var(--spice-text);
-    height: 22px;
-    width: 22px;
-}
-
-// cover art collapse button
-.main-coverSlotExpandedCollapseButton-collapseButton:hover,
-.main-coverSlotExpandedCollapseButton-collapseButton {
-    border-radius: 10px;
-    background-color: rgba(var(--spice-rgb-shadow), 0.3);
-    color: var(--spice-text);
-    height: 28px;
-    width: 28px;
-}
-
 //////////////////////////////////////// Popup ////////////////////////////////////////
 
-// connect to a device popup
-.main-connectPicker-button > div[data-tippy-root] {
-    transform: translate3d(-157px, -73px, 0px) !important;
-}
-// hides info about other devices on player
-// triangle
-.main-connectPicker-indicator.main-connectPicker-connected,
-// long bar 
+// hides the bar about other devices on player
 .main-connectBar-connectBar {
     display: none !important;
 }

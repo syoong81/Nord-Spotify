@@ -5,16 +5,6 @@
     border-radius: 10px;
 }
 
-// profile pic dropdown arrow
-.main-userWidget-box .main-userWidget-chevron {
-    display: none;
-}
-
-// profile pic/username top right notification indicator
-.main-userWidget-notificationIndicator {
-    display: none !important;
-}
-
 // top bar color
 .main-topBar-background {
     background-color: var(--spice-main) !important;
@@ -45,11 +35,9 @@ body.nord-page-lyrics-plus {
 }
 
 // top bar tabs
-// queue page
-.queue-tabBar-headerItemLink.queue-tabBar-active,
-// lyrics plus 
+// lyrics plus
 .lyrics-tabBar-headerItemLink.lyrics-tabBar-active,
-// marketplace 
+// marketplace
 .marketplace-tabBar-headerItemLink.marketplace-tabBar-active {
     border-radius: 10px;
 }
@@ -57,13 +45,6 @@ body.nord-page-lyrics-plus {
 // private session
 .main-noConnection button {
     height: 45px;
-}
-.main-noConnection-button {
-    border-radius: 10px;
-    padding: 10px;
-}
-.main-noConnection-button svg {
-    padding-right: 3px;
 }
 
 // remove play button from topbar
@@ -87,39 +68,7 @@ body.nord-valid-banner-page {
     }
 }
 
-//////////////////////////////////////// Toogle Buttons ////////////////////////////////////////
-
-// friend activity
-.IAyWaeDamLJLjxuPeVKw,
-// what's new feed
-.I4p8r1UNjIGk9yv3H2Ms {
-    border-radius: 10px;
-    color: var(--spice-text);
-    height: 38px;
-    width: 38px;
-    background-color: var(--spice-custom-main-soft-secondary);
-}
-body.nord-page-lyrics,
-body.nord-page-lyrics-plus {
-    &.nord-beautifulLyrics {
-        // friend activity when beautiful lyrics is installed
-        .IAyWaeDamLJLjxuPeVKw,
-        // what's new feed when beautiful lyrics is installed
-        .I4p8r1UNjIGk9yv3H2Ms {
-            background-color: rgba(var(--spice-rgb-shadow), 0.7);
-        }
-    }
-}
-
-body.nord-page-lyrics,
-body.nord-page-lyrics-plus {
-    &.nord-beautifulLyrics.nord-libX {
-        // profile pic container when beautiful lyrics is installed
-        button[class*="Button-md-24-buttonTertiary-condensedAll-"].Fxnb0xe6bL7I7W8V0p6C {
-            background-color: rgba(var(--spice-rgb-shadow), 0.7) !important;
-        }
-    }
-}
+//////////////////////////////////////// Beautiful Lyrics ////////////////////////////////////////
 
 body.nord-page-lyrics,
 body.nord-page-lyrics-plus {
@@ -129,4 +78,12 @@ body.nord-page-lyrics-plus {
             background-color: rgba(var(--spice-rgb-shadow), 0.7);
         }
     }
+}
+
+//////////////////////////////////////// Nord's top bar buttons ////////////////////////////////////////
+
+// The top bar is now a window drag region, which swallows mouse clicks on anything inside it that
+// is not marked no-drag. This holds the Immersive View button and the Nord Settings button.
+.tetrax-react-portal {
+    -webkit-app-region: no-drag;
 }

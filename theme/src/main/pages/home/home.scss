@@ -30,20 +30,10 @@
     box-shadow: none !important;
 }
 
-// home page each chart topic title height
-.main-shelf-titleWrapper h2 {
-    line-height: 1.2em;
-}
-
 // home page top extra padding above greeting
 // .main-home-content,
 .main-home-home {
     padding-top: 0;
-}
-
-// charts topic name in home page
-.TypeElement-canon-textBase-type > a:hover {
-    color: var(--spice-custom-link-hover) !important;
 }
 
 // hide home page scrollbar when home page recommendation is hidden

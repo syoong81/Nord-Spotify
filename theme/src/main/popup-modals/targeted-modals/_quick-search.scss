@@ -1,29 +1,34 @@
 // //////////// quick search ////////////
+// Spotify 1.3.x only gives the modal generated class names; the input's data-testid is the stable hook,
+// so the box around it is reached with :has().
+
+$qs-input: '[data-testid="search-modal-input"]';
 
 // quick search - text color
+#{$qs-input},
 .search-modal-input {
     color: var(--spice-text) !important;
 }
 
 // quick search - placeholder in search box
+#{$qs-input}::placeholder,
 .search-modal-input::placeholder {
     color: var(--spice-custom-subdued);
 }
 
 // quick search - input box
-.search-modal-inputContainer {
-    background: var(--spice-custom-main-soft-secondary);
+div:has(> #{$qs-input}) {
+    background: var(--spice-custom-main-soft-secondary) !important;
     border-radius: 10px;
 }
 
 // quick search - search icon
-.search-modal-searchIcon {
+div:has(> #{$qs-input}) svg {
     color: var(--spice-text);
 }
 
 // quick search rounded rows
-#search-modal-listbox > a:hover,
-#search-modal-listbox .search-modal-resultItem.search-modal-isSelected {
+#search-modal-listbox > a:hover {
     border-radius: 10px !important;
     background-color: var(--spice-custom-main-soft-secondary) !important;
 }
@@ -33,13 +38,7 @@
     display: none;
 }
 
-// quick search item-type button
-.OQZtYvcaWiQEaOOMZ54v {
-    background-color: var(--spice-button-disabled);
-    border-radius: 10px;
-}
-
 // quick search popup rounded corner
-.search-modal-modalWrapper {
+div:has(> div > #{$qs-input}) {
     border-radius: 10px;
 }
