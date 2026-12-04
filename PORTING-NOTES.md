@@ -28,17 +28,18 @@ account).
 ## Still to do
 
 1. **Add-on bugs (not Nord's):**
-   - Sort by Play Count (archived): on Spotify 1.3.12 **any right-click crashes the main view** ("Something went
-     wrong" on every page until a reload). The extension copies `Spicetify.URI.Type` as soon as `Platform` and
-     `React` exist (about 250 ms in), but 1.3.12 only sets `URI.Type` at about 790 ms, so its context-menu check
-     throws inside Spicetify's menu code. Fix in the extension: wait for `Spicetify.URI?.Type` before reading it, or
-     uninstall it.
+   - Sort by Play Count (archived): **patched locally 2026-12-03.** The extension copies `Spicetify.URI.Type` as
+     soon as `Platform` and `React` exist (about 250 ms in), but 1.3.12 only sets `URI.Type` at about 790 ms. Its
+     context-menu check then threw inside Spicetify's menu code, so on 1.3.12 any right-click crashed the main view
+     ("Something went wrong" until a reload), and its own "Sort by" menu entries never appeared. The local copy in
+     `%APPDATA%/spicetify/Extensions/sortByPlayCount.js` now also waits for `Spicetify.URI?.Type` in its startup
+     loop (line 11); the untouched file is kept beside it as `sortByPlayCount.js.orig`. Retested: track and playlist
+     right-clicks open their menus without errors, and the playlist menu shows "Sort by". Reinstalling the extension
+     would undo the patch.
    - Beautiful Lyrics: currently does nothing. Its Marketplace script is only a loader that fetches the extension
      from `extensions.socalifornian.live`, and that domain no longer exists (NXDOMAIN on public DNS, 2026-11-22). The
      repo's last commit was 2025-11-05. Nord now switches its Beautiful Lyrics mode on only when the extension really
      loads, so nothing changes until it comes back.
-   - Sort by Play Count (archived): its right-click menu entries never appear. `shouldAddContextMenu` reads
-     `Spicetify.URI.Type.PLAYLIST`, which is undefined on Spicetify 2.46, and throws.
    - Spotify Genres (archived): reads `Player.data.track` (now `data.item`), so it throws on every song change and never shows
      genres. Nord's styles for it are removed.
 2. **Untested:** macOS and Linux, Premium accounts, Beautiful Lyrics actually running.
