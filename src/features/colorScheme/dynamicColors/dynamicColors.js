@@ -141,21 +141,95 @@ const DynamicColors = (() => {
         }
     }
 
-    // Spicetify.colorExtractor's endpoint is often unavailable, so fall back to the colors Spotify extracts itself
+    // Spotify blocked the endpoint behind Spicetify.colorExtractor (spicetify/cli#3573), and the colours Spotify still
+    // extracts have no vibrant preset, so pick the vibrant colours from the cover ourselves. Falls back to Spotify's
+    // extracted colours if the cover can't be read.
     async function fetchVibrantColors(dynamicImageUri) {
-        let vibrantColors
-
-        try {
-            vibrantColors = await Spicetify.colorExtractor(State.app.uri)
-        } catch (err) {
-            vibrantColors = null
-        }
-
-        if (vibrantColors?.DARK_VIBRANT && vibrantColors?.LIGHT_VIBRANT) return vibrantColors
+        const vibrantColors = await pickVibrantColors(dynamicImageUri)
+        if (vibrantColors) return vibrantColors
 
         const extractedColors = await fetchDynamicColor(dynamicImageUri)
         if (!extractedColors) return null
         return { DARK_VIBRANT: extractedColors.dark, LIGHT_VIBRANT: extractedColors.light }
+    }
+
+    function loadImage(src) {
+        return new Promise((resolve) => {
+            const image = new Image()
+            image.onload = () => resolve(image)
+            image.onerror = () => resolve(null)
+            image.src = src
+        })
+    }
+
+    // The usual vibrant-swatch scoring (as in Android's Palette / node-vibrant): group the cover's pixels into colours,
+    // then prefer saturated colours close to the target lightness that cover a fair part of the image.
+    const VIBRANT_TARGETS = {
+        DARK_VIBRANT: { lightness: 0.26, minLightness: 0, maxLightness: 0.45 },
+        LIGHT_VIBRANT: { lightness: 0.74, minLightness: 0.55, maxLightness: 1 },
+    }
+
+    async function pickVibrantColors(src) {
+        const image = await loadImage(src)
+        if (!image) return null
+
+        const size = 64
+        const canvas = document.createElement("canvas")
+        canvas.width = canvas.height = size
+        const context = canvas.getContext("2d")
+        context.drawImage(image, 0, 0, size, size)
+
+        let pixels
+        try {
+            pixels = context.getImageData(0, 0, size, size).data
+        } catch (err) {
+            return null // the image is cross-origin and the canvas can't be read
+        }
+
+        // 5 bits per channel; each bucket keeps a running sum so its colour is the average of its pixels
+        const buckets = new Map()
+        for (let i = 0; i < pixels.length; i += 4) {
+            if (pixels[i + 3] < 125) continue
+            const key = ((pixels[i] >> 3) << 10) | ((pixels[i + 1] >> 3) << 5) | (pixels[i + 2] >> 3)
+            const bucket = buckets.get(key) || buckets.set(key, { r: 0, g: 0, b: 0, count: 0 }).get(key)
+            bucket.r += pixels[i]
+            bucket.g += pixels[i + 1]
+            bucket.b += pixels[i + 2]
+            bucket.count++
+        }
+        if (!buckets.size) return null
+
+        const swatches = [...buckets.values()].map(({ r, g, b, count }) => {
+            const color = chroma(r / count, g / count, b / count)
+            const [, saturation, lightness] = color.hsl()
+            return { color: color, saturation: saturation || 0, lightness: lightness, count: count }
+        })
+        const maxCount = Math.max(...swatches.map((swatch) => swatch.count))
+
+        const result = {}
+        for (const [preset, target] of Object.entries(VIBRANT_TARGETS)) {
+            let best = null
+            let bestScore = -Infinity
+            for (const swatch of swatches) {
+                if (swatch.saturation < 0.35 || swatch.lightness < target.minLightness || swatch.lightness > target.maxLightness) continue
+                const score =
+                    3 * (1 - Math.abs(swatch.saturation - 1)) +
+                    6.5 * (1 - Math.abs(swatch.lightness - target.lightness)) +
+                    0.5 * (swatch.count / maxCount)
+                if (score > bestScore) {
+                    bestScore = score
+                    best = swatch
+                }
+            }
+            if (!best) {
+                // no colour in range (e.g. a near-greyscale cover): take the most colourful one at the target lightness
+                const colourful = swatches.reduce((a, b) => (b.saturation * b.count > a.saturation * a.count ? b : a))
+                result[preset] = colourful.color.set("hsl.l", target.lightness).hex()
+            } else {
+                result[preset] = best.color.hex()
+            }
+        }
+        return result
     }
 
     function singleColorToPalette(mainColor) {

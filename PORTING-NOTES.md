@@ -101,8 +101,16 @@ The three add-ons installed by hand rather than through Marketplace were taken o
 - Lyrics: non-active lines are blurred again. `src/features/lyricsBlur` learns the active line's generated
   class at runtime (the only opaque line) and injects the rule; unsynced lyrics are left sharp.
 - Hide Windows Controls on/off, colour scheme export/import via clipboard: tested, working.
-- Nord Dynamic: all four modes tested. "Dark Vibrant" currently gives the same colour as "Atmosphere" because
-  `Spicetify.colorExtractor` returns null on 1.3.9 and the mode falls back to Spotify's extracted colours (left as is).
+- Nord Dynamic: all four modes tested. "Dark Vibrant" and "Light Vibrant" used to give the same colour as
+  "Atmosphere" (fixed 2026-12-04, see below).
+- Dynamic Dark/Light Vibrant (2026-12-04): `Spicetify.colorExtractor` returns null for everything. Spotify blocked the
+  `spclient.wg.spotify.com/colorextractor/v1/extract-presets` endpoint it calls (requests fail with "Failed to fetch";
+  spicetify/cli#3573, closed as not planned). Its replacement, `Spicetify.extractColorPreset`, wraps the same
+  `fetchExtractedColors` query Atmosphere uses, which has only raw, dark and light colours and no vibrant presets. So
+  both vibrant modes fell back to Atmosphere's colour. Nord now picks the vibrant colours from the cover itself
+  (64×64 sample, the usual Palette/node-vibrant scoring: saturation ≥ 0.35, target lightness 0.26 dark / 0.74 light,
+  weighted by how much of the cover the colour covers), falling back to Spotify's colours if the cover can't be read.
+  Retested on 1.3.12 with four covers: all four modes now give different colours, with no errors.
 - Search category chips (also on What's New), context menu, playlist filter box, playlist header creator link,
   Quick Search box, confirm dialogs: selectors repointed to current hooks.
 - Full-banner headers: short titles no longer wrap mid-word; Spotify's doubled "•" separator is hidden.
