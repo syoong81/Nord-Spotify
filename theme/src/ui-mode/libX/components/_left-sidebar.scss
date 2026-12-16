@@ -31,12 +31,6 @@ div[class*="Box-group-tinted-isInteractive-hasLeadingOrMedia"] {
     background-color: var(--spice-custom-main-soft-secondary) !important;
 }
 
-// libx disable scrolled shadow
-.main-yourLibraryX-isScrolled {
-    -webkit-box-shadow: unset !important;
-    box-shadow: unset !important;
-}
-
 // lib x active playlist hover expanded medium
 div[class*="BoxComponent-group-tinted-isInteractive-hasFocus-hasLeadingOrMedia"]:hover::after,
 div[class*="BoxComponent-group-tinted-isInteractive-hasLeadingOrMedia"]:hover::after {
@@ -62,16 +56,6 @@ div[class*="Box-group-isInteractive-hasLeadingOrMedia"]:active::after {
     .x-entityImage-xsmall {
         border-radius: 10px !important;
     }
-
-    // libx folder bg
-    .x-entityImage-xsmall .x-entityImage-imagePlaceholder {
-        background-color: var(--spice-custom-main-soft-secondary);
-    }
-
-    // libx folder bg hover bg
-    &:hover .x-entityImage-xsmall .x-entityImage-imagePlaceholder {
-        background-color: var(--spice-custom-main-secondary);
-    }
 }
 
 // lib x carousel button
@@ -94,25 +78,3 @@ span[class*="ChipInnerComponent-selected-secondary"],
 span[class*="ChipInnerComponent-selected-isUsingKeyboard-secondary"] {
     background-color: var(--spice-button-disabled) !important;
 }
-
-// libx full expanded
-.R7bnv14gXI2ndBOqFvCf > .main-playButton-PlayButton {
-    right: 5px !important;
-    bottom: 3px !important;
-}
-
-//////////////////////////////////////// Create playlist tutorial ////////////////////////////////////////
-
-// tutorial container
-.main-yourLibraryX-libraryRootlist > section.xi3ytXbuSuzCYy5LwjFu {
-    background-color: var(--spice-custom-main-soft-secondary);
-
-    span[class*="ButtonInner-sm"] {
-        background-color: var(--spice-button);
-    }
-    span[class*="ButtonInner-sm"]:hover {
-        background-color: var(--spice-button-active);
-    }
-}
-
-////////////////////////////////////////////////////////////////////////////

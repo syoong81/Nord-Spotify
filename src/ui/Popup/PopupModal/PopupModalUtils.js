@@ -1,27 +1,9 @@
 import conditionalSnippets from "../../../features/snippets/externalCssSnippets/conditionalSnippets"
-import Shared from "../../../shared/shared"
 import Utils from "../../../utils/utils"
 import Popup from "../Popup"
 import Snippet from "../../../features/snippets/snippets"
 
 const PopupModalUtils = (() => {
-    // unused
-    async function onPopupClose() {
-        const closeButton = await Utils.dom.waitForElement("body > generic-modal button.main-trackCreditsModal-closeBtn", 1000)
-        const modalOverlay = await Utils.dom.waitForElement("body > generic-modal > div", 1000)
-
-        if (!closeButton || !modalOverlay) return // exit if either element is missing
-
-        closeButton.onclick = () => {
-            Spicetify.PopupModal.hide()
-            if (Shared.state.refrestToApply) refreshPopup()
-        }
-
-        modalOverlay.onclick = (e) => {
-            if (e.target === modalOverlay && Shared.state.refrestToApply) refreshPopup()
-        }
-    }
-
     function refreshPopup() {
         Popup.createMiniPopup({
             title: "Refresh",

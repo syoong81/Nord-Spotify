@@ -132,11 +132,3 @@
         color: #bf616a !important;
     }
 }
-
-.GenericModal[aria-label="Nord Settings"] .main-trackCreditsModal-header .tetrax-settings-discord-link {
-    color: var(--spice-custom-success);
-
-    &:hover {
-        color: var(--spice-custom-link-hover);
-    }
-}
