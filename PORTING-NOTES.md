@@ -1,7 +1,7 @@
 # Porting notes: Nord on Spotify 1.3.x
 
-State as of 2026-12-03, tested on Spotify 1.3.12.2781 (and 1.3.9.2055 before it) with Spicetify 2.46.7 (Windows, free
-account).
+State as of 2026-12-15, tested on Spotify 1.3.13.2972 (and 1.3.12.2781 and 1.3.9.2055 before it) with Spicetify 2.46.7
+(Windows, free account).
 
 ## Working (verified in the live client)
 
@@ -55,6 +55,10 @@ The three add-ons installed by hand rather than through Marketplace were taken o
 
 ## Done since the first pass
 
+- Spotify 1.3.13.2972 (2026-12-15): Spicetify was already re-applied after the update. No Nord changes needed: the
+  selector audit lost nothing against 1.3.12 (169 live rules, up from 165); all 19 settings toggles, the snippets,
+  Immersive View, track right-click, the three custom app pages and the Marketplace add-ons work; all four Dynamic
+  modes give the same colours as on 1.3.12.
 - Spotify 1.3.12.2781 (2026-12-03): Spotify's update removed Spicetify; `spicetify backup apply` put it back. Nord,
   all add-ons and the three custom apps load; settings toggles, snippets, Dynamic colours and page styling check out.
   A selector audit found no rule lost to the update (the misses were state-dependent: shuffle/repeat off, no friend
